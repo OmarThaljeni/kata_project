@@ -1,0 +1,77 @@
+<div class="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-md border border-gray-100 space-y-8">
+    
+    <div class="text-center">
+      <h2 class="text-3xl font-bold text-gray-900">Créer un compte</h2>
+      <p class="mt-2 text-sm text-gray-600">
+        Rejoignez la communauté d'enchères
+      </p>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="bg-red-50 text-red-600 p-3 rounded-lg text-sm border border-red-200 flex items-center animate-pulse">
+        ⚠️ {{ errorMessage() }}
+      </div>
+    }
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="mt-8 space-y-6">
+      
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Nom Complet</label>
+        <input type="text" formControlName="fullName" placeholder="Ex: Jean Dupont"
+               class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
+               [class.border-red-500]="signupForm.get('fullName')?.invalid && signupForm.get('fullName')?.touched">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Email professionnel</label>
+        <input type="email" formControlName="email" placeholder="jean@entreprise.com"
+               class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
+               [class.border-red-500]="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+      </div>
+      
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+        <input type="password" formControlName="password" placeholder="••••••••"
+               class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
+               [class.border-red-500]="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Budget Initial (€)</label>
+        <div class="relative rounded-md shadow-sm">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <span class="text-gray-500 sm:text-sm">€</span>
+          </div>
+          <input type="number" formControlName="budget" placeholder="0.00"
+                 class="w-full pl-7 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
+                 [class.border-red-500]="signupForm.get('budget')?.invalid && signupForm.get('budget')?.touched">
+        </div>
+        <p class="mt-1 text-xs text-gray-500">Ce montant servira pour vos enchères.</p>
+      </div>
+
+      <button type="submit" [disabled]="signupForm.invalid || isLoading()"
+              class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed transition">
+        @if (isLoading()) {
+          <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Création en cours...
+        } @else {
+          S'inscrire
+        }
+      </button>
+
+      <div class="text-center mt-4">
+        <p class="text-sm text-gray-600">
+          Déjà un compte ? 
+          <a routerLink="/login" class="font-medium text-primary hover:text-blue-500 transition">
+            Se connecter ici
+          </a>
+        </p>
+      </div>
+
+    </form>
+  </div>
+</div>
